@@ -1,0 +1,34 @@
+// ==AlightGram Plugin==
+// @id          signature
+// @name        Подпись
+// @version     1.0
+// @author      @PageDevs
+// @description Добавляет подпись в конец каждого отправленного сообщения. Текст подписи меняется в настройках плагина.
+// @icon        ✍️
+// ==/AlightGram Plugin==
+
+function onLoad() {
+    AlightGram.log("Подпись загружена");
+}
+
+// Вызывается перед отправкой текстового сообщения.
+// Вернуть строку — заменить текст, вернуть false — отменить отправку.
+function onSendMessage(msg) {
+    if (!AlightGram.getSetting("enabled", true)) {
+        return;
+    }
+    var signature = AlightGram.getSetting("text", "— отправлено из AlightGram");
+    if (!signature || msg.text.indexOf(signature) !== -1) {
+        return;
+    }
+    return msg.text + "\n\n" + signature;
+}
+
+function getSettings() {
+    return [
+        { type: "header", title: "Подпись" },
+        { type: "switch", key: "enabled", title: "Добавлять подпись", default: true },
+        { type: "input", key: "text", title: "Текст подписи", default: "— отправлено из AlightGram" },
+        { type: "text", title: "Подпись добавляется к каждому текстовому сообщению." }
+    ];
+}

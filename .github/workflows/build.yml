@@ -1,0 +1,75 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+
+    steps:
+      - name: Освободить диск
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: true
+
+      - name: Checkout с сабмодулями
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK + NDK + CMake
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+          yes | sdkmanager --licenses > /dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Полная нативная сборка на 4 ABI не влезает в лимит раннера.
+      # Для CI режем до arm64-v8a прямо здесь, чтобы не трогать исходники проекта.
+      - name: Оставить только arm64-v8a
+        run: |
+          sed -i 's/abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"/abiFilters "arm64-v8a"/' TMessagesProj_App/build.gradle
+          grep -n 'abiFilters' TMessagesProj_App/build.gradle
+
+      - name: Сборка APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_App:assembleAfatDebug --no-daemon --stacktrace
+
+      - name: Собрать артефакты
+        run: |
+          find . -name "*.apk" -path "*outputs*" -exec ls -lh {} \;
+          mkdir -p out
+          cp TMessagesProj_App/build/outputs/apk/afat/debug/app.apk out/Telegram-arm64-debug.apk
+
+      - name: Выложить в Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Telegram · сборка ${{ github.run_number }}
+          body: |
+            `Telegram-arm64-debug.apk` — debug-сборка, arm64-v8a, package `org.telegram.messenger.beta`.
+            Ставится рядом с обычным Telegram.
+          files: out/Telegram-arm64-debug.apk
+          make_latest: true

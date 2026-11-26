@@ -1,0 +1,26 @@
+// ==AlightGram Plugin==
+// @id          shortcuts
+// @name        Быстрые замены
+// @version     1.0
+// @author      @PageDevs
+// @description Заменяет короткие команды при отправке: :shrug: → ¯\_(ツ)_/¯, :lenny: → ( ͡° ͜ʖ ͡°), :tf: → (╯°□°)╯︵ ┻━┻. Сообщение «/cancel» не отправляется.
+// @icon        ⚡
+// ==/AlightGram Plugin==
+
+var SHORTCUTS = {
+    ":shrug:": "¯\\_(ツ)_/¯",
+    ":lenny:": "( ͡° ͜ʖ ͡°)",
+    ":tf:": "(╯°□°)╯︵ ┻━┻"
+};
+
+function onSendMessage(msg) {
+    if (msg.text.trim() === "/cancel") {
+        AlightGram.toast("Отправка отменена плагином");
+        return false;
+    }
+    var text = msg.text;
+    for (var key in SHORTCUTS) {
+        text = text.split(key).join(SHORTCUTS[key]);
+    }
+    return text;
+}

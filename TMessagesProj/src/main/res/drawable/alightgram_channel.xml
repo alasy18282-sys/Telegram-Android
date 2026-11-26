@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AlightGram settings icon: 28dp outline glyph, tinted by TextCell -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.25,8.75 H8 L16,4.5 V19.5 L8,15.25 H4.25 A1.5,1.5 0 0 1 2.75,13.75 V10.25 A1.5,1.5 0 0 1 4.25,8.75 Z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8,15.25 L9.15,19.75 A1,1 0 0 0 10.1,20.5 H11.1 A0.9,0.9 0 0 0 11.95,19.3 L11,16.85" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M19.25,9 A3.9,3.9 0 0 1 19.25,15" />
+</vector>

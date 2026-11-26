@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "signature",
+      "name": "Подпись",
+      "author": "@PageDevs",
+      "version": "1.0",
+      "icon": "✍️",
+      "description": "Добавляет подпись в конец каждого отправленного сообщения. Текст меняется в настройках.",
+      "file": "signature.eaf"
+    },
+    {
+      "id": "shortcuts",
+      "name": "Быстрые замены",
+      "author": "@PageDevs",
+      "version": "1.0",
+      "icon": "⚡",
+      "description": "Заменяет :shrug: на ¯\\_(ツ)_/¯ и другие сокращения при отправке.",
+      "file": "shortcuts.eaf"
+    },
+    {
+      "id": "keyword_alert",
+      "name": "Слово-сигнал",
+      "author": "@PageDevs",
+      "version": "1.0",
+      "icon": "🔔",
+      "description": "Уведомляет, когда в новом сообщении встречается заданное слово.",
+      "file": "keyword_alert.eaf"
+    }
+  ]
+}

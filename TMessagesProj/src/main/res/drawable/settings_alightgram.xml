@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AlightGram: white paper-plane glyph, drawn on a #0186FD badge by SettingsActivity.SettingCell -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+    <group
+        android:translateX="-119"
+        android:translateY="-121">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M196,255 L428,186 C450,180 470,198 461,222 L382,438 C372,462 340,465 328,440 C312,410 300,385 285,368 C262,342 230,325 190,305 C165,292 170,260 196,255 Z" />
+    </group>
+</vector>

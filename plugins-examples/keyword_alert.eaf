@@ -1,0 +1,25 @@
+// ==AlightGram Plugin==
+// @id          keyword_alert
+// @name        Слово-сигнал
+// @version     1.0
+// @author      @PageDevs
+// @description Показывает уведомление внутри приложения, когда в новом входящем сообщении встречается заданное слово.
+// @icon        🔔
+// ==/AlightGram Plugin==
+
+function onMessageReceived(msg) {
+    if (msg.out) {
+        return;
+    }
+    var word = String(AlightGram.getSetting("word", "AlightGram")).toLowerCase();
+    if (word && msg.text.toLowerCase().indexOf(word) !== -1) {
+        AlightGram.toast("Упомянули «" + word + "»: " + msg.text.substring(0, 60));
+    }
+}
+
+function getSettings() {
+    return [
+        { type: "input", key: "word", title: "Слово", default: "AlightGram", subtitle: "Например, ваше имя" },
+        { type: "text", title: "Регистр букв не важен." }
+    ];
+}
