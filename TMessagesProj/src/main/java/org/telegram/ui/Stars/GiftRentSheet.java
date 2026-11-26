@@ -148,14 +148,6 @@ public class GiftRentSheet extends BottomSheet {
             price = parse(priceField.getText());
             updatePrice(true);
         }));
-        priceField.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_NEXT) {
-                buttonView.callOnClick();
-                return true;
-            }
-            return false;
-        });
-
         /* step 2: days */
         stepDays = new LinearLayout(context);
         stepDays.setOrientation(LinearLayout.VERTICAL);
@@ -204,6 +196,17 @@ public class GiftRentSheet extends BottomSheet {
             }
         });
         layout.addView(buttonView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 18, 0, 18, 8));
+
+        // buttonView — final-поле, присваивается выше, поэтому слушатель, который его
+        // читает, регистрируется только здесь: раньше компилятор ругался
+        // "variable buttonView might not have been initialized".
+        priceField.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_NEXT) {
+                buttonView.callOnClick();
+                return true;
+            }
+            return false;
+        });
 
         setCustomView(layout);
         selectOption(selectedOption, false);
