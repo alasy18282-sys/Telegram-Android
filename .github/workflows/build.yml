@@ -1,4 +1,4 @@
-name: Build APK
+name: Build AirGram APK
 
 on:
   push:
@@ -73,15 +73,15 @@ jobs:
         run: |
           find . -name "*.apk" -path "*outputs*" -exec ls -lh {} \;
           mkdir -p out
-          cp TMessagesProj_App/build/outputs/apk/afat/debug/app.apk out/Telegram-arm64-debug.apk
+          cp TMessagesProj_App/build/outputs/apk/afat/debug/app.apk out/AirGram-arm64-debug.apk
 
       - name: Выложить в Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Telegram · сборка ${{ github.run_number }}
+          name: AirGram · сборка ${{ github.run_number }}
           body: |
-            `Telegram-arm64-debug.apk` — debug-сборка, arm64-v8a, package `org.telegram.messenger.beta`.
+            `AirGram-arm64-debug.apk` — debug-сборка, arm64-v8a, package `org.telegram.messenger.beta`.
             Ставится рядом с обычным Telegram.
-          files: out/Telegram-arm64-debug.apk
+          files: out/AirGram-arm64-debug.apk
           make_latest: true

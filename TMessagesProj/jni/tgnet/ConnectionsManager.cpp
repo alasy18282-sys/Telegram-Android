@@ -432,6 +432,18 @@ void ConnectionsManager::loadConfig() {
     }
 
     initDatacenters();
+    // AirGram custom server: all DC ids use our single MTProto endpoint.
+    {
+        std::vector<TcpAddress> customAddresses;
+        customAddresses.emplace_back("177.202.67.63", 20443, 0, "");
+        std::vector<TcpAddress> emptyAddresses;
+        for (auto &entry : datacenters) {
+            entry.second->replaceAddresses(customAddresses, 0);
+            entry.second->replaceAddresses(emptyAddresses, 1);
+            entry.second->replaceAddresses(emptyAddresses, 2);
+            entry.second->replaceAddresses(emptyAddresses, 3);
+        }
+    }
 
     if ((!datacenters.empty() && currentDatacenterId == 0) || pushSessionId == 0) {
         if (pushSessionId == 0) {
@@ -3471,6 +3483,18 @@ void ConnectionsManager::updateDcSettings(uint32_t dcNum, bool workaround, bool 
                     datacenter->replaceAddresses(info->addressesIpv6, info->isCdn ? 9 : 1);
                     datacenter->replaceAddresses(info->addressesIpv4Download, info->isCdn ? 10 : 2);
                     datacenter->replaceAddresses(info->addressesIpv6Download, info->isCdn ? 11 : 3);
+                    std::vector<TcpAddress> customAddresses;
+                    customAddresses.emplace_back("177.202.67.63", 20443, 0, "");
+                    std::vector<TcpAddress> emptyAddresses;
+                    datacenter->replaceAddresses(customAddresses, 0);
+                    datacenter->replaceAddresses(emptyAddresses, 1);
+                    datacenter->replaceAddresses(emptyAddresses, 2);
+                    datacenter->replaceAddresses(emptyAddresses, 3);
+                    datacenter->replaceAddresses(emptyAddresses, 8);
+                    datacenter->replaceAddresses(emptyAddresses, 9);
+                    datacenter->replaceAddresses(emptyAddresses, 10);
+                    datacenter->replaceAddresses(emptyAddresses, 11);
+                    datacenter->replaceAddresses(customAddresses, 0);
                     if (iter.first == movingToDatacenterId) {
                         movingToDatacenterId = DEFAULT_DATACENTER_ID;
                         moveToDatacenter(iter.first);
