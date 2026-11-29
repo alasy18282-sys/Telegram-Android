@@ -67,13 +67,13 @@ jobs:
       - name: Сборка APK
         run: |
           chmod +x gradlew
-          ./gradlew :TMessagesProj_App:assembleAfatDebug --no-daemon --stacktrace
+          ./gradlew :TMessagesProj_App:assembleAfatRelease --no-daemon --stacktrace
 
       - name: Собрать артефакты
         run: |
           find . -name "*.apk" -path "*outputs*" -exec ls -lh {} \;
           mkdir -p out
-          cp TMessagesProj_App/build/outputs/apk/afat/debug/app.apk out/AirGram-arm64-debug.apk
+          cp TMessagesProj_App/build/outputs/apk/afat/release/app.apk out/AirGram-arm64-release.apk
 
       - name: Выложить в Releases
         uses: softprops/action-gh-release@v2
@@ -81,7 +81,7 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: AirGram · сборка ${{ github.run_number }}
           body: |
-            `AirGram-arm64-debug.apk` — debug-сборка, arm64-v8a, package `org.telegram.messenger.beta`.
+            `AirGram-arm64-release.apk` — release-сборка, arm64-v8a, package `org.telegram.messenger.beta`.
             Ставится рядом с обычным Telegram.
-          files: out/AirGram-arm64-debug.apk
+          files: out/AirGram-arm64-release.apk
           make_latest: true

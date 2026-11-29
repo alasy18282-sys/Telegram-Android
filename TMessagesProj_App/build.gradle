@@ -97,6 +97,9 @@ android {
             debuggable false
             jniDebuggable false
             signingConfig signingConfigs.release
+            // Keep AirGram's package identity stable across debug and release,
+            // and separate from the official Telegram app.
+            applicationIdSuffix ".beta"
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true
