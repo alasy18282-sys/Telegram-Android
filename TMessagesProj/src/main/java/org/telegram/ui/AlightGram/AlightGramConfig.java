@@ -30,7 +30,7 @@ public class AlightGramConfig {
     public static final int TITLE_USERNAME = 1;
     public static final int TITLE_NAME = 2;
 
-    public static final String APP_NAME = "AlightGram";
+    public static final String APP_NAME = "AirGram";
 
     public static int avatarCorners = AVATAR_CORNERS_MAX;
 

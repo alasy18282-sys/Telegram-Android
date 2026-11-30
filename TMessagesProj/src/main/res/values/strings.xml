@@ -11630,7 +11630,7 @@
     <string name="NoPaidMessagesTokenUsed">un1 used your QR code and can message you for free</string>
     <string name="NoPaidMessagesTokenUsedOut">You used the QR code of un1 and can message them for free</string>
     <string name="NoPaidMessagesTokenImported">You can now message **%1$s** for free.</string>
-    <string name="AlightGramSettings">AlightGram Settings</string>
+    <string name="AlightGramSettings">AirGram Settings</string>
     <string name="AlightGramCategories">Categories</string>
     <string name="AlightGramGeneral">General</string>
     <string name="AlightGramAppearance">Appearance</string>
@@ -11674,17 +11674,17 @@
     <string name="AlightGramPluginVersion">Version %1$s</string>
     <string name="AlightGramPluginInstallTitle">Install plugin</string>
     <string name="AlightGramPluginUpdateTitle">Update plugin</string>
-    <string name="AlightGramPluginInstallWarning">A plugin runs its own code inside AlightGram. Install plugins only from sources you trust.</string>
+    <string name="AlightGramPluginInstallWarning">A plugin runs its own code inside AirGram. Install plugins only from sources you trust.</string>
     <string name="AlightGramPluginInstallButton">Install</string>
     <string name="AlightGramPluginUpdateButton">Update</string>
     <string name="AlightGramPluginInstalled">Plugin %1$s installed</string>
-    <string name="AlightGramPluginInvalid">This is not an AlightGram plugin: %1$s</string>
+    <string name="AlightGramPluginInvalid">This is not an AirGram plugin: %1$s</string>
     <string name="AlightGramPluginDeleteTitle">Delete plugin</string>
     <string name="AlightGramPluginDeleteText">Delete plugin %1$s? Its settings will be deleted too.</string>
     <string name="AlightGramPluginError">Error: %1$s</string>
     <string name="AlightGramPluginsDisabledInfo">The plugin system is off: plugins are not running.</string>
     <string name="AlightGramPluginsInfoTitle">.eaf plugins</string>
-    <string name="AlightGramPluginsInfoText">A plugin is an .eaf file: a header (@id, @name, @version, @author, @description, @icon) followed by JavaScript code.\n\nPlugins run in a sandbox: no access to files or the system, only to the AlightGram API. See PLUGINS.md for details.</string>
+    <string name="AlightGramPluginsInfoText">A plugin is an .eaf file: a header (@id, @name, @version, @author, @description, @icon) followed by JavaScript code.\n\nPlugins run in a sandbox: no access to files or the system, only to the AirGram API. See PLUGINS.md for details.</string>
     <string name="AlightGramPluginLog">Log</string>
     <string name="AlightGramPluginLogEmpty">The log is empty</string>
     <string name="AlightGramPluginNoSettings">This plugin has no settings.</string>
@@ -11695,9 +11695,9 @@
     <string name="AlightGramFontsUser">Your fonts</string>
     <string name="AlightGramFontsUserEmpty">Add your own .ttf font — it will be checked and optimized automatically.</string>
     <string name="AlightGramFontsAdd">Add .ttf font</string>
-    <string name="AlightGramFontsRestart">Restart AlightGram to apply!</string>
+    <string name="AlightGramFontsRestart">Restart AirGram to apply!</string>
     <string name="AlightGramFontsRestartButton">Restart</string>
-    <string name="AlightGramFontsRestartNow">Restart AlightGram</string>
+    <string name="AlightGramFontsRestartNow">Restart AirGram</string>
     <string name="AlightGramFontsInfo">Only one font can be on. If all fonts are off, the standard Telegram font is used.</string>
     <string name="AlightGramFontsNoCyrillic">no Cyrillic</string>
     <string name="AlightGramFontsAdded">Font %1$s added</string>
@@ -11764,6 +11764,6 @@
     <string name="AlightGramLibraryOpen">Open</string>
     <string name="AlightGramLibraryInstall">Install</string>
     <string name="AlightGramLibraryEmpty">The library is empty.</string>
-    <string name="AlightGramLibraryInfo">Plugins published for AlightGram. Each one is checked before it is installed.</string>
+    <string name="AlightGramLibraryInfo">Plugins published for AirGram. Each one is checked before it is installed.</string>
     <string name="AlightGramInstallFromFile">Install from file</string>
 </resources>

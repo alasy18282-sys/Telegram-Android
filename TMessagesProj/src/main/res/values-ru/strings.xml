@@ -263,7 +263,7 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
-    <string name="AlightGramSettings">Настройки AlightGram</string>
+    <string name="AlightGramSettings">Настройки AirGram</string>
     <string name="AlightGramCategories">Категории</string>
     <string name="AlightGramGeneral">Основные</string>
     <string name="AlightGramAppearance">Внешний вид</string>
@@ -307,17 +307,17 @@
     <string name="AlightGramPluginVersion">Версия %1$s</string>
     <string name="AlightGramPluginInstallTitle">Установка плагина</string>
     <string name="AlightGramPluginUpdateTitle">Обновление плагина</string>
-    <string name="AlightGramPluginInstallWarning">Плагин выполняет свой код внутри AlightGram. Устанавливайте плагины только из источников, которым доверяете.</string>
+    <string name="AlightGramPluginInstallWarning">Плагин выполняет свой код внутри AirGram. Устанавливайте плагины только из источников, которым доверяете.</string>
     <string name="AlightGramPluginInstallButton">Установить</string>
     <string name="AlightGramPluginUpdateButton">Обновить</string>
     <string name="AlightGramPluginInstalled">Плагин «%1$s» установлен</string>
-    <string name="AlightGramPluginInvalid">Это не плагин AlightGram: %1$s</string>
+    <string name="AlightGramPluginInvalid">Это не плагин AirGram: %1$s</string>
     <string name="AlightGramPluginDeleteTitle">Удалить плагин</string>
     <string name="AlightGramPluginDeleteText">Удалить плагин «%1$s»? Его настройки тоже будут удалены.</string>
     <string name="AlightGramPluginError">Ошибка: %1$s</string>
     <string name="AlightGramPluginsDisabledInfo">Система плагинов выключена — плагины не запускаются.</string>
     <string name="AlightGramPluginsInfoTitle">Плагины .eaf</string>
-    <string name="AlightGramPluginsInfoText">Плагин — это файл .eaf: заголовок с описанием (@id, @name, @version, @author, @description, @icon) и код на JavaScript.\n\nПлагины работают в песочнице: у них нет доступа к файлам и системе, только к API AlightGram. Подробнее — в файле PLUGINS.md.</string>
+    <string name="AlightGramPluginsInfoText">Плагин — это файл .eaf: заголовок с описанием (@id, @name, @version, @author, @description, @icon) и код на JavaScript.\n\nПлагины работают в песочнице: у них нет доступа к файлам и системе, только к API AirGram. Подробнее — в файле PLUGINS.md.</string>
     <string name="AlightGramPluginLog">Журнал</string>
     <string name="AlightGramPluginLogEmpty">Журнал пуст</string>
     <string name="AlightGramPluginNoSettings">У этого плагина нет настроек.</string>
@@ -328,9 +328,9 @@
     <string name="AlightGramFontsUser">Ваши шрифты</string>
     <string name="AlightGramFontsUserEmpty">Добавьте свой шрифт .ttf — он будет проверен и оптимизирован автоматически.</string>
     <string name="AlightGramFontsAdd">Добавить шрифт .ttf</string>
-    <string name="AlightGramFontsRestart">Перезапустите AlightGram для работоспособности!</string>
+    <string name="AlightGramFontsRestart">Перезапустите AirGram для работоспособности!</string>
     <string name="AlightGramFontsRestartButton">Перезапуск</string>
-    <string name="AlightGramFontsRestartNow">Перезапустить AlightGram</string>
+    <string name="AlightGramFontsRestartNow">Перезапустить AirGram</string>
     <string name="AlightGramFontsInfo">Включить можно только один шрифт. Если выключить все, вернётся стандартный шрифт Telegram.</string>
     <string name="AlightGramFontsNoCyrillic">без кириллицы</string>
     <string name="AlightGramFontsAdded">Шрифт «%1$s» добавлен</string>
@@ -397,6 +397,6 @@
     <string name="AlightGramLibraryOpen">Открыть</string>
     <string name="AlightGramLibraryInstall">Установить</string>
     <string name="AlightGramLibraryEmpty">Библиотека пуста.</string>
-    <string name="AlightGramLibraryInfo">Плагины, опубликованные для AlightGram. Каждый проверяется перед установкой.</string>
+    <string name="AlightGramLibraryInfo">Плагины, опубликованные для AirGram. Каждый проверяется перед установкой.</string>
     <string name="AlightGramInstallFromFile">Установить из файла</string>
 </resources>

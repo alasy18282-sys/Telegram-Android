@@ -159,7 +159,7 @@ public class AlightGramSettingsActivity extends UniversalFragment {
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 24);
         titleView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, getResourceProvider()));
         titleView.setGravity(Gravity.CENTER);
-        titleView.setText("AlightGram");
+        titleView.setText("AirGram");
         layout.addView(titleView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, 14, 0, 0));
 
         final TextView versionView = new TextView(context);
